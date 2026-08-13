@@ -1,0 +1,490 @@
+/* =========================================================
+   HACKER HOUSE GOA - SUNSET BEACH THEME
+   Mobile-friendly layout, clean top header & inline cropper
+========================================================= */
+
+/* ZERO TOP SPACE FIX & FULL WEBSITE BACKGROUND PHOTO */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body, .app {
+  background:
+    linear-gradient(180deg, rgba(8, 4, 18, 0.55) 0%, rgba(18, 7, 28, 0.72) 50%, rgba(10, 4, 16, 0.85) 100%),
+    url('/goa-sunset-bg.jpg') center center / cover no-repeat fixed !important;
+  color: #f6f3ee !important;
+  position: relative;
+  overflow-x: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* NAVBAR START RIGHT AT THE TOP (TOP: 0) */
+.navbar {
+  margin-top: 0 !important;
+  background: rgba(10, 5, 20, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(255, 123, 37, 0.3) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #ffc837 0%, #ff5e36 100%) !important;
+  color: #0d0614 !important;
+  font-weight: 900 !important;
+}
+
+.brand-name {
+  color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(255, 123, 37, 0.5);
+}
+
+.nav-location {
+  border: 1px solid rgba(255, 199, 55, 0.45) !important;
+  background: rgba(255, 123, 37, 0.16) !important;
+  color: #ffc837 !important;
+  font-weight: 700 !important;
+}
+
+.nav-location .status-dot {
+  background: #ff5e36 !important;
+  box-shadow: 0 0 10px #ff5e36 !important;
+}
+
+/* HERO SECTION CLEAN PADDING */
+.hero {
+  padding-top: 20px !important;
+  min-height: auto !important;
+}
+
+.hero-content {
+  padding: 20px 0 !important;
+}
+
+.eyebrow {
+  color: #ffc837 !important;
+  font-weight: 700 !important;
+}
+
+.eyebrow-line {
+  background: #ff5e36 !important;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #ffc837, #ff5e36, #ff007f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-tag {
+  border: 1px solid rgba(255, 199, 55, 0.4) !important;
+  background: rgba(255, 123, 37, 0.14) !important;
+  color: #ffc837 !important;
+}
+
+/* GENERATOR CARD */
+.generator-card {
+  background: rgba(18, 8, 28, 0.85) !important;
+  border: 1px solid rgba(255, 123, 37, 0.4) !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), 0 0 45px rgba(255, 94, 54, 0.2) !important;
+  backdrop-filter: blur(20px) !important;
+  position: relative !important;
+}
+
+.format-switcher button.selected {
+  background: linear-gradient(135deg, #ff5e36, #d81b60) !important;
+  color: #ffffff !important;
+  border-color: #ffc837 !important;
+  box-shadow: 0 4px 20px rgba(255, 94, 54, 0.4) !important;
+}
+
+.step-number {
+  color: #ffc837 !important;
+}
+
+.upload-zone {
+  border-color: rgba(255, 199, 55, 0.45) !important;
+  background: rgba(255, 123, 37, 0.08) !important;
+}
+
+.upload-zone:hover {
+  border-color: #ffc837 !important;
+  background: rgba(255, 199, 55, 0.16) !important;
+}
+
+.upload-icon {
+  border-color: #ff5e36 !important;
+  color: #ffc837 !important;
+}
+
+.build-button.active {
+  background: linear-gradient(135deg, #ffc837 0%, #ff5e36 50%, #d81b60 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 30px rgba(255, 94, 54, 0.5) !important;
+}
+
+.build-button.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(255, 94, 54, 0.7) !important;
+}
+
+/* =========================================================
+   INLINE CROPPER WRAPPER (RIGHT INSIDE THE CARD!)
+========================================================= */
+
+.inline-cropper-wrapper {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  border: 1px solid rgba(255, 199, 55, 0.4) !important;
+  background: rgba(14, 6, 24, 0.95) !important;
+  padding: 14px !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+  margin-bottom: 12px !important;
+}
+
+.inline-cropper-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.cropper-title-badge {
+  font-family: "DM Mono", monospace !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  color: #ffc837 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.auto-crop-btn {
+  padding: 6px 12px !important;
+  border: 1px solid #ffc837 !important;
+  border-radius: 6px !important;
+  background: rgba(255, 199, 55, 0.15) !important;
+  color: #ffc837 !important;
+  font-family: "DM Mono", monospace !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+.auto-crop-btn:hover {
+  background: #ffc837 !important;
+  color: #0d0517 !important;
+}
+
+.inline-cropper-stage {
+  position: relative !important;
+  width: 100% !important;
+  height: 230px !important;
+  background: #05020a !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 199, 55, 0.3) !important;
+  box-sizing: border-box !important;
+}
+
+.inline-cropper-controls {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.zoom-control-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #1a0c2e !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 199, 55, 0.2) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.control-label {
+  font-family: "DM Mono", monospace !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  color: #888 !important;
+}
+
+.zoom-step-btn {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 199, 55, 0.4) !important;
+  background: #25123d !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.zoom-slider {
+  flex: 1 !important;
+  accent-color: #ffc837 !important;
+  cursor: pointer !important;
+}
+
+.zoom-percentage {
+  font-family: "DM Mono", monospace !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #ffc837 !important;
+  min-width: 32px !important;
+  text-align: right !important;
+}
+
+.cropper-btn-row {
+  display: flex !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.cropper-btn {
+  flex: 1 !important;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  font-family: "DM Mono", monospace !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.cropper-btn.primary.confirm-btn {
+  width: 100% !important;
+  padding: 12px 14px !important;
+  background: linear-gradient(135deg, #ffc837, #ff5e36) !important;
+  color: #0d0517 !important;
+  border: 1px solid #ffc837 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+}
+
+.cropper-btn.primary.confirm-btn:hover {
+  background: #ffc837 !important;
+  box-shadow: 0 0 20px rgba(255, 199, 55, 0.5) !important;
+}
+
+.cropper-btn.secondary {
+  background: #231238 !important;
+  color: #ffc837 !important;
+  border: 1px solid rgba(255, 199, 55, 0.3) !important;
+}
+
+.cropper-btn.secondary:hover {
+  background: #2f184b !important;
+  border-color: #ffc837 !important;
+}
+
+.cropper-btn.cancel {
+  background: transparent !important;
+  color: #aaa !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.cropper-btn.cancel:hover {
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   GOA SUNSET BUILDER PASS CARD (THE TICKET OUTSIDE & DOWNLOAD)
+========================================================= */
+
+.pass-card, .builder-pass, .pfp-preview {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(12, 5, 24, 0.48) 0%, rgba(12, 5, 24, 0.82) 100%),
+    url('/goa-pass-bg.jpg') center center / cover no-repeat !important;
+  border: 1px solid rgba(255, 199, 55, 0.5) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 45px rgba(255, 94, 54, 0.3) !important;
+  overflow: hidden;
+}
+
+/* Sunset Header Accent Bar on Ticket */
+.pass-card::before, .builder-pass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #ffc837, #ff5e36, #ff007f, #d9ff3f);
+  z-index: 5;
+}
+
+.pass-header {
+  border-bottom: 1px solid rgba(255, 199, 55, 0.3) !important;
+}
+
+.pass-brand-mark {
+  background: linear-gradient(135deg, #ffc837, #ff5e36) !important;
+  color: #0f0717 !important;
+}
+
+.pass-title {
+  color: #ffc837 !important;
+  text-shadow: 0 0 12px rgba(255, 199, 55, 0.5);
+}
+
+.pass-id {
+  color: #ff5e36 !important;
+  text-shadow: 0 0 8px rgba(255, 94, 54, 0.4);
+}
+
+.photo-frame {
+  border-color: rgba(255, 199, 55, 0.5) !important;
+}
+
+.photo-frame::after {
+  border-color: #ffc837 !important;
+}
+
+/* PASS PHOTO FRAME CLEAN SINGLE IMAGE FIX (NO DUPLICATE SLICE) */
+.pass-photo {
+  position: relative !important;
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  max-width: 220px !important;
+  height: auto !important;
+  overflow: hidden !important;
+  background: #0d0618 !important;
+  border: 1px solid rgba(255, 199, 55, 0.45) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.pass-photo .photo-blur {
+  display: none !important;
+}
+
+.pass-photo .photo-main {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.download-btn {
+  background: linear-gradient(135deg, #ffc837 0%, #ff5e36 50%, #d81b60 100%) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 30px rgba(255, 94, 54, 0.5) !important;
+}
+
+.download-btn:hover {
+  box-shadow: 0 12px 40px rgba(255, 94, 54, 0.7) !important;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   COMPACT & CLEAN FOOTER TEAM CREDITS
+========================================================= */
+
+.site-footer {
+  background: rgba(8, 4, 16, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(255, 123, 37, 0.3) !important;
+  padding: 24px 16px 16px !important;
+}
+
+.horizon-team {
+  text-align: center !important;
+  padding: 6px 0 !important;
+}
+
+.footer-label-highlight {
+  font-family: "DM Mono", monospace !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.18em !important;
+  color: #ff5e36 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 2px !important;
+}
+
+.footer-team-heading {
+  font-size: clamp(20px, 3.5vw, 28px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.12em !important;
+  color: #ffffff !important;
+  background: linear-gradient(90deg, #ffc837, #ff5e36, #ff007f);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  margin-bottom: 10px !important;
+}
+
+.footer-members-grid {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  margin-top: 8px !important;
+}
+
+.member-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 16px !important;
+  background: rgba(255, 123, 37, 0.12) !important;
+  border: 1px solid rgba(255, 199, 55, 0.35) !important;
+  border-radius: 24px !important;
+  transition: all 0.2s ease !important;
+}
+
+.member-badge:hover {
+  background: rgba(255, 123, 37, 0.25) !important;
+  border-color: #ffc837 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 15px rgba(255, 123, 37, 0.25) !important;
+}
+
+.member-icon {
+  font-size: 14px !important;
+}
+
+.member-name {
+  font-family: "DM Mono", monospace !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .footer-members-grid {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .member-badge {
+    width: 100% !important;
+    max-width: 260px !important;
+    justify-content: center !important;
+  }
+}

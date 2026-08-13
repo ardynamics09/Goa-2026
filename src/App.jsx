@@ -2,7 +2,10 @@ import { useMemo, useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { QRCodeSVG } from "qrcode.react";
 import heic2any from "heic2any";
+import { detectFacesInImage } from "./utils/faceDetector";
+import ImageCropperModal from "./components/ImageCropperModal";
 import "./App.css";
+import "./theme-goa.css";
 
 const BUILDER_TITLES = [
   "THE SHIPPER",
@@ -92,6 +95,14 @@ function App() {
   const [format, setFormat] = useState("card");
 
   const [photo, setPhoto] = useState(null);
+  const [rawImage, setRawImage] = useState(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const [faceValidation, setFaceValidation] = useState({
+    status: "IDLE",
+    message: "",
+    faceBox: null,
+  });
+  const [showCropper, setShowCropper] = useState(false);
   const [dragging, setDragging] = useState(false);
 
   const [form, setForm] = useState({
@@ -118,7 +129,7 @@ function App() {
   };
 
   /* =========================
-     PHOTO
+     PHOTO & FACE SCANNING
   ========================= */
 
   const handleFile = async (file) => {
@@ -158,13 +169,43 @@ function App() {
 
       const reader = new FileReader();
 
-      reader.onload = (event) => {
-        setPhoto(event.target.result);
+      reader.onload = async (event) => {
+        const dataUrl = event.target.result;
+        setRawImage(dataUrl);
+        setPhoto(null);
+        setIsScanning(true);
+        setFaceValidation({
+          status: "SCANNING",
+          message: "Scanning photo for face...",
+          faceBox: null,
+        });
+
+        try {
+          const result = await detectFacesInImage(dataUrl);
+          setIsScanning(false);
+          setFaceValidation(result);
+
+          if (result.status === "VALID") {
+            setPhoto(dataUrl);
+            setShowCropper(true);
+          } else {
+            setPhoto(null);
+          }
+        } catch (err) {
+          console.error(err);
+          setIsScanning(false);
+          setFaceValidation({
+            status: "NO_FACE",
+            message: "Face is not clearly visible or please upload your clear pic to continue",
+            faceBox: null,
+          });
+        }
       };
 
       reader.readAsDataURL(finalFile);
     } catch (error) {
       console.error(error);
+      setIsScanning(false);
       alert("Could not read this image. Please try another photo.");
     }
   };
@@ -326,6 +367,10 @@ ${builderId}
 
   const generateAnother = () => {
     setPhoto(null);
+    setRawImage(null);
+    setIsScanning(false);
+    setFaceValidation({ status: "IDLE", message: "", faceBox: null });
+    setShowCropper(false);
     setBuilderId("");
     setBuilderTitle("");
 
@@ -607,7 +652,6 @@ ${builderId}
 
   return (
     <div className="app">
-
       {/* NAVBAR */}
 
       <nav className="navbar">
@@ -746,69 +790,87 @@ ${builderId}
               </div>
 
 
-              {!photo ? (
-
-                <label
-                  className={`upload-zone ${dragging
-                    ? "dragging"
-                    : ""
-                    }`}
-                  onDragOver={(event) => {
-                    event.preventDefault();
-                    setDragging(true);
+              {isScanning ? (
+                <div className="upload-zone scanning">
+                  <div className="scanner-line"></div>
+                  <div className="upload-icon spinner">⚡</div>
+                  <h2>SCANNING FACE...</h2>
+                  <p>Verifying human face in image</p>
+                </div>
+              ) : showCropper && rawImage ? (
+                <ImageCropperModal
+                  imageSrc={rawImage}
+                  faceBox={faceValidation.faceBox}
+                  onSave={(croppedUrl) => {
+                    setPhoto(croppedUrl);
+                    setShowCropper(false);
                   }}
-                  onDragLeave={() =>
-                    setDragging(false)
-                  }
-                  onDrop={handleDrop}
-                >
+                  onCancel={() => {
+                    setPhoto(null);
+                    setRawImage(null);
+                    setShowCropper(false);
+                    setFaceValidation({
+                      status: "IDLE",
+                      message: "",
+                      faceBox: null,
+                    });
+                  }}
+                />
+              ) : !photo ? (
+                <>
+                  <label
+                    className={`upload-zone ${dragging ? "dragging" : ""}`}
+                    onDragOver={(event) => {
+                      event.preventDefault();
+                      setDragging(true);
+                    }}
+                    onDragLeave={() => setDragging(false)}
+                    onDrop={handleDrop}
+                  >
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                      onChange={(event) =>
+                        handleFile(event.target.files[0])
+                      }
+                    />
 
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-                    onChange={(event) =>
-                      handleFile(
-                        event.target.files[0]
-                      )
-                    }
-                  />
+                    <div className="upload-icon">↑</div>
 
-                  <div className="upload-icon">
-                    ↑
-                  </div>
+                    <h2>DROP YOUR PHOTO</h2>
 
-                  <h2>
-                    DROP YOUR PHOTO
-                  </h2>
+                    <p>
+                      or <span>browse files</span>
+                    </p>
 
-                  <p>
-                    or{" "}
-                    <span>
-                      browse files
-                    </span>
-                  </p>
+                    <small>JPG · PNG · WEBP · HEIC</small>
+                  </label>
 
-                  <small>
-                    JPG · PNG · WEBP · HEIC
-                  </small>
-
-                </label>
-
+                  {(faceValidation.status === "NO_FACE" ||
+                    faceValidation.status === "MULTIPLE_FACES") && (
+                    <div className="face-validation-error">
+                      <span className="error-icon">⚠️</span>
+                      <p>{faceValidation.message}</p>
+                    </div>
+                  )}
+                </>
               ) : (
-
                 <div className="uploaded-preview">
-
-                  <img
-                    src={photo}
-                    alt="Uploaded builder"
-                  />
+                  <img src={photo} alt="Uploaded builder" />
 
                   <button
                     type="button"
                     className="remove-photo"
-                    onClick={() =>
-                      setPhoto(null)
-                    }
+                    onClick={() => {
+                      setPhoto(null);
+                      setRawImage(null);
+                      setShowCropper(false);
+                      setFaceValidation({
+                        status: "IDLE",
+                        message: "",
+                        faceBox: null,
+                      });
+                    }}
                   >
                     ×
                   </button>
@@ -817,8 +879,14 @@ ${builderId}
                     ✓ PHOTO READY
                   </div>
 
+                  <button
+                    type="button"
+                    className="adjust-crop-btn"
+                    onClick={() => setShowCropper(true)}
+                  >
+                    ✂ ADJUST / CROP AGAIN
+                  </button>
                 </div>
-
               )}
 
 
@@ -836,11 +904,11 @@ ${builderId}
 
               <button
                 type="button"
-                className={`build-button ${photo
+                className={`build-button ${photo && faceValidation.status === "VALID"
                   ? "active"
                   : "disabled"
                   }`}
-                disabled={!photo}
+                disabled={!photo || faceValidation.status !== "VALID"}
                 onClick={() => {
                   if (format === "card") {
                     setStep("form");
@@ -1279,22 +1347,16 @@ ${builderId}
                   <div className="pass-main">
 
                     <div className="pass-photo">
-
-                      <div className="photo-blur">
-                        <img src={photo} alt="" />
-                      </div>
-
                       <img
                         className="photo-main"
                         src={photo}
-                        alt={form.name}
+                        alt={form.name || "Builder"}
                       />
 
                       <div className="photo-corner tl"></div>
                       <div className="photo-corner tr"></div>
                       <div className="photo-corner bl"></div>
                       <div className="photo-corner br"></div>
-
                     </div>
 
 
@@ -1684,24 +1746,24 @@ ${builderId}
 
 
           {/* TEAM */}
-          <div className="footer-team-block">
+          <div className="footer-team-block horizon-team">
+            <div className="footer-label-highlight">⚡ BUILT BY</div>
+            <div className="footer-team-heading">HORIZON</div>
 
-            <div className="footer-label">
-              BUILT BY
+            <div className="footer-members-grid">
+              <div className="member-badge">
+                <span className="member-icon">👑</span>
+                <span className="member-name">PRINCE SAHU</span>
+              </div>
+              <div className="member-badge">
+                <span className="member-icon">🚀</span>
+                <span className="member-name">ANIKET RAJ</span>
+              </div>
+              <div className="member-badge">
+                <span className="member-icon">⚡</span>
+                <span className="member-name">UTKARSH TIWARI</span>
+              </div>
             </div>
-
-            <div className="footer-team-name">
-              HORIZON
-            </div>
-
-            <div className="footer-members">
-              <span>Aniket Raj</span>
-              <span className="member-dot">•</span>
-              <span>Prince Sahu</span>
-              <span className="member-dot">•</span>
-              <span>Utkarsh Tiwari</span>
-            </div>
-
           </div>
 
 
